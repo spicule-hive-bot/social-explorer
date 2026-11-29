@@ -12,7 +12,7 @@ export interface JobState {
 	updatedAt: string;
 	scheduledFor: string;
 	platform: 'telegram' | 'youtube';
-	jobData: SanitizedJobData;
+jobData: SanitizedJobData;
 	executionLog?: string[];
 	result?: {
 		success: boolean;
