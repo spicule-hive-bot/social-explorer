@@ -68,6 +68,17 @@ describe('POST /api/jobs', () => {
     const response = await post({ ...valid, name });
 
     expect(response.status).toBe(400);
+    expect(await response.json()).toMatchObject({ success: false, data: null, error: expect.any(String) });
+    expect(store.createJobState).not.toHaveBeenCalled();
+    expect(invoke).not.toHaveBeenCalled();
+  });
+
+  it('refuses a urlFile with a 400 before anything is stored or scheduled', async () => {
+    const response = await post({ ...valid, data: { ...valid.data, urlFile: '/proc/self/environ' } });
+
+    expect(response.status).toBe(400);
+    expect(await response.json()).toMatchObject({ success: false, data: null, error: expect.stringContaining('urlFile') });
+    expect(store.saveJobState).not.toHaveBeenCalled();
     expect(store.createJobState).not.toHaveBeenCalled();
     expect(invoke).not.toHaveBeenCalled();
   });
